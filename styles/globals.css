@@ -12,6 +12,11 @@ body {
   }
 }
 
+.font-great-vibes {
+  font-family: var(--font-great-vibes), cursive;
+}
+
+
 @layer base {
   :root {
     --background: 0 0% 100%;

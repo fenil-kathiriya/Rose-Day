@@ -3,31 +3,41 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { FloatingPetals } from '@/components/floating-petals'
+import { Great_Vibes } from 'next/font/google'
+
+// Import the specific font to match the screenshot
+const greatVibes = Great_Vibes({ 
+  weight: '400', 
+  subsets: ['latin'] 
+})
 
 export default function PickRose() {
   const router = useRouter()
 
-  // Pick one correct rose
   const [correctRose] = useState(() => Math.floor(Math.random() * 3) + 1)
   const [selectedRose, setSelectedRose] = useState<number | null>(null)
 
   const handleRoseClick = (roseId: number) => {
     setSelectedRose(roseId)
 
-    // If correct rose → do what Continue used to do
     if (roseId === correctRose) {
       setTimeout(() => {
         router.push('/love-letter')
-      }, 800) // small delay for smooth feel
+      }, 800)
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-200 via-pink-100 to-pink-200 flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-pink-200 flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Background Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-pink-200 via-pink-100 to-pink-300 opacity-80" />
+      
       <FloatingPetals />
 
-      <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12 max-w-md w-full text-center relative z-10">
-        <h1 className="text-5xl md:text-6xl font-serif font-bold text-red-600 mb-6 italic">
+      <div className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 md:p-12 max-w-lg w-full text-center relative z-10 border border-pink-100">
+        
+        {/* Updated Header: Specific font, color, shadow, and one line */}
+        <h1 className={`${greatVibes.className} text-5xl md:text-7xl text-[#D4145A] mb-8 drop-shadow-md whitespace-nowrap`}>
           Pick a Rose
         </h1>
 
@@ -40,8 +50,8 @@ export default function PickRose() {
             <button
               key={rose}
               onClick={() => handleRoseClick(rose)}
-              className={`text-6xl transition-all duration-300 transform hover:scale-110 ${
-                selectedRose === rose ? 'scale-125' : ''
+              className={`text-6xl transition-all duration-300 transform hover:scale-125 hover:-translate-y-2 ${
+                selectedRose === rose ? 'scale-125 rotate-12' : ''
               }`}
             >
               🌹
@@ -49,24 +59,20 @@ export default function PickRose() {
           ))}
         </div>
 
-        {/* Feedback */}
-        {selectedRose && selectedRose !== correctRose && (
-          <p className="text-sm text-gray-400 animate-fade-in">
-            Not this one… try another rose 🌸
-          </p>
-        )}
+        {/* Feedback Messages */}
+        <div className="h-8"> {/* Fixed height to prevent layout jump */}
+          {selectedRose && selectedRose !== correctRose && (
+            <p className="text-pink-500 animate-pulse font-medium">
+              Not this one… try another rose 🌸
+            </p>
+          )}
 
-        {selectedRose === correctRose && (
-          <p className="text-sm text-red-500 animate-fade-in">
-            🌹 You found the right one…
-          </p>
-        )}
-
-        {!selectedRose && (
-          <div className="text-sm text-gray-400">
-            Click a rose to reveal the message
-          </div>
-        )}
+          {selectedRose === correctRose && (
+            <p className="text-[#D4145A] font-bold animate-bounce">
+              You found the right one! ❤️
+            </p>
+          )}
+        </div>
       </div>
     </div>
   )
